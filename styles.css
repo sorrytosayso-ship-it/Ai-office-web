@@ -1,0 +1,771 @@
+:root {
+  --bg: #0b1020;
+  --bg-soft: #121a30;
+  --panel: #141b31;
+  --panel-2: #101729;
+  --line: #253050;
+  --text: #e9eefb;
+  --muted: #8e99b8;
+  --yellow: #fee500;
+  --mint: #d6f5e6;
+  --mint-line: #9fe0c3;
+  --mint-ink: #0f2c22;
+  --mint-name: #1c7a58;
+  --lilac: #e7def9;
+  --lilac-line: #c2aef0;
+  --lilac-ink: #241735;
+  --lilac-name: #6a4bb8;
+  --accent: #6f8cff;
+  --danger: #ff8b8b;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(111, 140, 255, 0.16), transparent 60%),
+    radial-gradient(900px 500px at 0% 0%, rgba(126, 224, 189, 0.08), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.45;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.muted {
+  color: var(--muted);
+}
+.tiny {
+  font-size: 11.5px;
+}
+.small {
+  font-size: 12px;
+}
+.center {
+  text-align: center;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.92em;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1px 5px;
+  border-radius: 6px;
+}
+h1 {
+  font-size: 20px;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 13px;
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ── 전체 화면(부팅·설정·로그인) ─────────────────────────────── */
+.screen {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+}
+.card {
+  width: 100%;
+  max-width: 430px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent), var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.card.center {
+  align-items: center;
+}
+.card h1 {
+  font-size: 22px;
+}
+.logo {
+  font-size: 38px;
+  line-height: 1;
+}
+.steps {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: #cdd6ee;
+  font-size: 13.5px;
+  display: grid;
+  gap: 6px;
+}
+.who {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.google-slot {
+  min-height: 44px;
+  display: flex;
+  justify-content: center;
+  margin: 6px 0 2px;
+}
+.footer-note {
+  margin-top: 8px;
+}
+.error {
+  color: var(--danger);
+  font-size: 12.5px;
+  margin: 0;
+}
+.dev {
+  border-top: 1px dashed var(--line);
+  padding-top: 10px;
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+
+/* ── 앱 셸 ───────────────────────────────────────────────────── */
+.app {
+  max-width: 800px;
+  margin: 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0 12px calc(8px + env(safe-area-inset-bottom));
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 2px 10px;
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: linear-gradient(180deg, var(--bg) 62%, rgba(11, 16, 32, 0.6));
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand-logo {
+  font-size: 22px;
+}
+.brand-text {
+  min-width: 0;
+}
+.brand-text h1 {
+  font-size: 16px;
+}
+.brand-text p {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 46vw;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  position: sticky;
+  top: 62px;
+  z-index: 5;
+}
+.tab {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 6px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.tab.active {
+  background: #26304f;
+  color: #fff;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.tab-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 0 4px;
+  min-height: 0;
+}
+#tab-office {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 12px;
+}
+#tab-room {
+  overflow: hidden;
+}
+
+/* ── 공용 폼 요소 ────────────────────────────────────────────── */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: grid;
+  gap: 9px;
+}
+.field-label {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+textarea,
+input[type="email"] {
+  width: 100%;
+  background: #0d1426;
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-family: inherit;
+  font-size: 16px; /* iOS 자동 확대 방지 */
+  line-height: 1.5;
+  resize: vertical;
+  min-height: 46px;
+}
+textarea:focus,
+input:focus {
+  outline: 2px solid rgba(111, 140, 255, 0.55);
+  outline-offset: 1px;
+}
+textarea::placeholder {
+  color: #5f6a88;
+}
+
+button {
+  font-family: inherit;
+}
+.primary {
+  border: 0;
+  background: linear-gradient(180deg, #7d97ff, #5f7bf0);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(95, 123, 240, 0.28);
+}
+.primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+  box-shadow: none;
+}
+.ghost {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: #c7d0e6;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ghost:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+.small-btn {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.segmented {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: #0d1426;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.segmented button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.segmented button.active {
+  background: #26304f;
+  color: #fff;
+}
+.segmented.mini {
+  width: 104px;
+  flex: none;
+}
+.segmented.mini button {
+  padding: 8px 4px;
+}
+
+.pills {
+  display: flex;
+  gap: 7px;
+}
+.pills button {
+  border: 1px solid var(--line);
+  background: #0d1426;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.pills button.active {
+  border-color: #5668d8;
+  background: rgba(111, 140, 255, 0.18);
+  color: #cdd7ff;
+}
+
+.send-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.hint {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.hint strong {
+  color: #b9c6ea;
+}
+.input-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.input-row textarea,
+.input-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── 탭1: 비서실 지시 ────────────────────────────────────────── */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 2px 0;
+}
+.stack {
+  display: grid;
+  gap: 9px;
+}
+.office-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 13px;
+}
+.office-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.office-target {
+  font-size: 11px;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.office-q {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.office-a {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--line);
+  font-size: 14px;
+  color: #cfd8ef;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.office-a.waiting {
+  color: var(--muted);
+  font-style: italic;
+}
+.pill-status {
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.pill-status.pending {
+  color: #ffd76a;
+  border-color: #5a4a17;
+  background: #2a2414;
+}
+.pill-status.done {
+  color: #7fe0bd;
+  border-color: #235c47;
+  background: #10281f;
+}
+.empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 22px 10px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+}
+
+/* ── 탭2: 채팅방 ─────────────────────────────────────────────── */
+.room-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.participants {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.chip {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+}
+.chip.me {
+  color: #5c4d00;
+  background: var(--yellow);
+  border-color: #e6cf00;
+  font-weight: 700;
+}
+.chip.pickle {
+  color: var(--mint-name);
+  background: var(--mint);
+  border-color: var(--mint-line);
+}
+.chip.muse {
+  color: var(--lilac-name);
+  background: var(--lilac);
+  border-color: var(--lilac-line);
+}
+.room-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.chat {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 2px 16px;
+}
+.chat-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+  padding: 5px 12px;
+  text-align: center;
+}
+
+.msg {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  max-width: 100%;
+}
+.msg.right {
+  flex-direction: row-reverse;
+}
+.avatar {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  background: #1a2340;
+  border: 1px solid var(--line);
+}
+.msg.pickle .avatar {
+  background: var(--mint);
+  border-color: var(--mint-line);
+}
+.msg.muse .avatar {
+  background: var(--lilac);
+  border-color: var(--lilac-line);
+}
+.msg.right .avatar {
+  background: var(--yellow);
+  border-color: #e6cf00;
+}
+.bubble-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  max-width: min(78%, 520px);
+}
+.msg.right .bubble-wrap {
+  align-items: flex-end;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 0 2px;
+}
+.name {
+  font-weight: 700;
+}
+.msg.pickle .name {
+  color: var(--mint-name);
+}
+.msg.muse .name {
+  color: var(--lilac-name);
+}
+.msg.right .name {
+  color: #b8a200;
+}
+.turn-chip {
+  font-size: 10px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #b7c2de;
+  line-height: 15px;
+}
+.bubble {
+  padding: 9px 12px;
+  border-radius: 15px;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.msg.right .bubble {
+  background: var(--yellow);
+  color: #241f00;
+  border: 1px solid #e6cf00;
+  border-bottom-right-radius: 5px;
+}
+.msg.pickle .bubble {
+  background: var(--mint);
+  color: var(--mint-ink);
+  border: 1px solid var(--mint-line);
+  border-bottom-left-radius: 5px;
+}
+.msg.muse .bubble {
+  background: var(--lilac);
+  color: var(--lilac-ink);
+  border: 1px solid var(--lilac-line);
+  border-bottom-left-radius: 5px;
+}
+.bubble.typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #35405c;
+  font-style: italic;
+}
+.dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+  animation: blink 1.1s infinite ease-in-out;
+}
+.dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+}
+
+.relay-badge {
+  align-self: center;
+  max-width: 92%;
+  text-align: center;
+  font-size: 11.5px;
+  color: #a9b4d0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+.statusline {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted);
+  padding: 4px 0 6px;
+}
+.statusline.waiting {
+  color: #ffd76a;
+}
+
+.composer {
+  display: grid;
+  gap: 8px;
+  padding: 8px 0 2px;
+  border-top: 1px solid rgba(37, 48, 80, 0.55);
+}
+.mode-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.mode-row .segmented {
+  flex: 1;
+}
+
+/* ── 토스트 ──────────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: calc(14px + env(safe-area-inset-top));
+  transform: translateX(-50%);
+  background: #1d2743;
+  border: 1px solid #33406a;
+  color: #e6ecff;
+  font-size: 12.5px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  z-index: 50;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+
+/* ── 모바일(390px 포함) ──────────────────────────────────────── */
+@media (max-width: 430px) {
+  .app {
+    padding: 0 10px calc(8px + env(safe-area-inset-bottom));
+  }
+  .topbar {
+    padding: 10px 2px 8px;
+  }
+  .tabs {
+    top: 56px;
+  }
+  .tab {
+    font-size: 12.5px;
+    padding: 9px 4px;
+  }
+  .panel {
+    padding: 12px;
+    border-radius: 16px;
+  }
+  .bubble-wrap {
+    max-width: 80%;
+  }
+  .bubble {
+    font-size: 13.5px;
+    padding: 8px 11px;
+  }
+  .chat {
+    gap: 9px;
+  }
+  .mode-row {
+    flex-wrap: wrap;
+  }
+  .segmented.mini {
+    width: 92px;
+  }
+  .hint {
+    font-size: 11px;
+  }
+  .room-actions .ghost {
+    padding: 5px 9px;
+  }
+  h1 {
+    font-size: 19px;
+  }
+}

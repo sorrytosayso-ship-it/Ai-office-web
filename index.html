@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>AI 비서실 · 피클 + 메타 뮤즈</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- 1) 부팅 -->
+    <div id="screen-loading" class="screen">
+      <div class="card center">
+        <div class="logo">🤖</div>
+        <h1>AI 비서실</h1>
+        <p class="muted">불러오는 중…</p>
+      </div>
+    </div>
+
+    <!-- 2) 설정 필요 -->
+    <div id="screen-config" class="screen hidden">
+      <div class="card">
+        <div class="logo">🛠️</div>
+        <h1>설정이 필요해요</h1>
+        <p class="muted">
+          <code>config.js</code> 의 <code>RELAY_BASE_URL</code> 이 아직 플레이스홀더입니다.
+        </p>
+        <ol class="steps">
+          <li><code>config.js</code> → <code>RELAY_BASE_URL</code> 에 Render 릴레이 주소를 넣어요.</li>
+          <li>같은 파일의 <code>GOOGLE_CLIENT_ID</code> 에 OAuth 클라이언트 ID를 넣어요.</li>
+          <li>저장하고 이 페이지를 새로고침해요.</li>
+        </ol>
+        <p class="muted small">비밀값(공용 키)은 절대 이 파일에 넣지 마세요. README.md 참고.</p>
+      </div>
+    </div>
+
+    <!-- 3) 로그인 -->
+    <div id="screen-login" class="screen hidden">
+      <div class="card center">
+        <div class="logo">🤖</div>
+        <h1>AI 비서실</h1>
+        <p class="muted">피클 AI · 메타 뮤즈 · 나, 셋이 한 방에서 회의하는 대시보드</p>
+        <div class="who">로그인한 계정만 들어올 수 있어요</div>
+        <div id="googleButton" class="google-slot"></div>
+        <p id="loginError" class="error hidden"></p>
+        <div id="devLogin" class="dev hidden">
+          <p class="muted small">로컬 테스트 전용 · 운영 배포에서는 <code>ALLOW_DEV_LOGIN:false</code></p>
+          <div class="input-row">
+            <input id="devEmail" type="email" placeholder="boss@example.com" autocomplete="username" />
+            <button id="devLoginBtn" class="ghost">개발용 로그인</button>
+          </div>
+        </div>
+        <p class="muted small footer-note">세션 토큰은 이 탭을 닫으면 사라져요(sessionStorage).</p>
+      </div>
+    </div>
+
+    <!-- 4) 대시보드 -->
+    <div id="screen-app" class="app hidden">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-logo">🤖</span>
+          <div class="brand-text">
+            <h1>AI 비서실</h1>
+            <p id="sessionEmail" class="muted tiny">-</p>
+          </div>
+        </div>
+        <button id="btnLogout" class="ghost small-btn">로그아웃</button>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="office" role="tab" aria-selected="true">🗂 비서실 지시</button>
+        <button class="tab" data-tab="room" role="tab" aria-selected="false">💬 에이전트 채팅방</button>
+      </nav>
+
+      <main>
+        <!-- 탭 1 -->
+        <section id="tab-office" class="tab-panel" role="tabpanel">
+          <div class="panel">
+            <label class="field-label">대상</label>
+            <div class="segmented" id="officeTarget" role="group" aria-label="대상 선택">
+              <button type="button" data-target="muse" class="active">🎨 메타 뮤즈</button>
+              <button type="button" data-target="pickle">🥒 피클 AI</button>
+            </div>
+            <label class="field-label" for="officeInput">지시 · 질문</label>
+            <textarea id="officeInput" rows="3" placeholder="예: 내일 아침 일정 정리해 줘"></textarea>
+            <div class="send-row">
+              <span class="muted tiny">1회 질문으로 전달돼요</span>
+              <button id="officeSend" class="primary">보내기</button>
+            </div>
+            <p class="hint">보낸 뒤 <strong>25초마다</strong> 답변을 확인하고, 화면에 띄우면 바로 확인 처리(ack)해요.</p>
+          </div>
+
+          <div class="section-head">
+            <h2>지시와 답변</h2>
+            <span id="officeStatus" class="muted tiny">아직 없음</span>
+          </div>
+          <div id="officeList" class="stack"></div>
+        </section>
+
+        <!-- 탭 2 -->
+        <section id="tab-room" class="tab-panel hidden" role="tabpanel">
+          <div class="room-head">
+            <div class="participants">
+              <span class="chip me">나</span>
+              <span class="chip pickle">🥒 피클 AI</span>
+              <span class="chip muse">🎨 메타 뮤즈</span>
+            </div>
+            <div class="room-actions">
+              <button id="btnTidy" class="ghost small-btn" type="button">정리</button>
+              <button id="btnUndo" class="ghost small-btn" type="button">되돌리기</button>
+            </div>
+          </div>
+
+          <div id="tidyNote" class="chat-note hidden"></div>
+          <div id="roomFeed" class="chat" aria-live="polite"></div>
+
+          <div id="roomStatus" class="statusline">28초마다 자동 동기화</div>
+
+          <div class="composer">
+            <div class="mode-row">
+              <div class="segmented" id="roomMode" role="group" aria-label="질문 방식">
+                <button type="button" data-mode="single" class="active">💬 1회 질문</button>
+                <button type="button" data-mode="meeting">🤝 자동 회의</button>
+              </div>
+              <div class="segmented mini hidden" id="roomTarget" role="group" aria-label="대상">
+                <button type="button" data-target="muse" class="active">🎨</button>
+                <button type="button" data-target="pickle">🥒</button>
+              </div>
+            </div>
+            <div id="turnPills" class="pills hidden" role="group" aria-label="회의 턴 수">
+              <button type="button" data-turns="4" class="active">4턴</button>
+              <button type="button" data-turns="6">6턴</button>
+              <button type="button" data-turns="8">8턴</button>
+            </div>
+            <p id="modeHint" class="hint"></p>
+            <div class="input-row">
+              <textarea id="roomInput" rows="2" placeholder="한 번만 물어볼 내용을 적어 주세요"></textarea>
+              <button id="roomSend" class="primary">전송</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
